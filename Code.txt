@@ -1,0 +1,37 @@
+#include <Wire.h>
+#include <Adafruit_GFX.h>
+#include <Adafruit_SSD1306.h>
+
+#define SCREEN_WIDTH 128  // ความกว้างจอ
+#define SCREEN_HEIGHT 64  // ความสูงจอ (ถ้าจอผอมให้แก้เป็น 32)
+#define OLED_RESET -1     // ใช้ขา Reset ร่วมกับบอร์ด
+
+Adafruit_SSD1306 display(SCREEN_WIDTH, SCREEN_HEIGHT, &Wire, OLED_RESET);
+
+void setup() {
+  // เริ่มต้นการทำงานของจอที่ Address 0x3C
+  if (!display.begin(SSD1306_SWITCHCAPVCC, 0x3C)) {
+    for (;;)
+      ;  // ถ้าเชื่อมต่อไม่ได้ ให้หยุดทำงาน
+  }
+
+  display.clearDisplay();       // ล้างหน้าจอ
+  display.setTextSize(1);       // ขนาดตัวอักษร (1-8)
+  display.setTextColor(WHITE);  // สีตัวอักษร
+
+  // --- โซนสีเหลืองด้านบน ---
+  display.setCursor(0, 0);  // ขยับขึ้นไปบนสุด (พิกัด Y = 0)
+  display.setTextSize(1);
+  display.println("SYSTEM");
+
+  // --- โซนสีฟ้าด้านล่าง ---
+  display.setCursor(0, 20);  // ขยับลงมาให้พ้นแถบสีเหลือง (พิกัด Y เริ่มที่ 16-20 ขึ้นไป)
+  display.setTextSize(2);
+  display.println("Hello!!");
+
+  display.display();  // สั่งให้จอแสดงผลสิ่งที่เขียน
+}
+
+void loop() {
+  // วนลูปว่างไว้ หรือจะใส่ลูกเล่นเพิ่มตรงนี้ได้ครับ
+}

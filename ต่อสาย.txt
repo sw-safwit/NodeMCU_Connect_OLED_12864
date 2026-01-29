@@ -1,0 +1,5 @@
+จอOLED 	NodeMCU V3
+VCC	3V (หรือ 3.3V)
+GND	G (GND)
+SCL	D1
+SDA	D2
